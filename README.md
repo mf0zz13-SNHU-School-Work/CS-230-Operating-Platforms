@@ -18,15 +18,27 @@ This CS 230 portfolio repository examines how a fictional Android game, *Draw It
 
 The domain exercise models games, teams, and players with a shared `Entity` base class. `GameService` uses the Singleton pattern to maintain one service instance, assigns identifiers, and prevents duplicate game names. The exercise demonstrates how object-oriented structure can enforce domain rules before persistence or networking is introduced.
 
+**Known limitations**
+
+- The team list in `Game` and the player list in `Team` are `static`, so every game shares one team list and every team shares one player list.
+- `Game.addTeam` takes its identifier from the player counter instead of the team counter.
+
 ### Dropwizard API scaffold
 
 The `gameauth` project uses Java 8 source compatibility and Dropwizard 2.0.18. Its code includes:
 
-- JAX-RS resources for listing, reading, creating, updating, and deleting game users
-- Basic-authentication and role-authorization components
+- JAX-RS resources for listing, reading, updating, and deleting game users
+- Basic-authentication and role-authorization components, applied to the `GET` and `POST` endpoints
 - A Dropwizard health-check endpoint
 - An in-memory `HashMap` data store used in place of a durable database
 - Maven packaging through the Shade plugin
+
+**Known limitations**
+
+- The `PUT` and `DELETE` endpoints have no authentication, so anyone who can reach the service can change or delete a user.
+- `POST` only replaces an existing user. A new ID returns `404`, so users cannot be created.
+- The health check and the `/client` endpoints call the protected user list without credentials, so they are expected to fail.
+- The three demo accounts share one password that is written in the source.
 
 The API code is a course scaffold, not a complete production service. Data resets when the process restarts, and the repository does not demonstrate the proposed relational database, browser client, cloud deployment, TLS termination, or production identity system.
 
